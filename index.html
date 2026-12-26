@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="Sa_uE6lhFKEguPIoIRotIEIfKQ7WQY8RDlg2LYJaIns" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cosmic Class Hilsa – CBSE Coaching Class 8, 9 &amp; 10 | Maths, Physics, Chemistry</title>
+<title>Cosmic Class Hilsa – Best CBSE Coaching Class 8, 9 &amp; 10 | Maths, Physics, Chemistry</title>
 <meta name="description" content="Hilsa (Nalanda) ki best CBSE coaching: Class 8, 9 aur 10th ke liye Maths, Physics, Chemistry. Rakesh Sir, chhote batch, roz doubt session, monthly test. Call 8757932816.">
 <meta name="keywords" content="Hilsa coaching, best coaching in Hilsa, CBSE coaching Hilsa, Maths coaching Hilsa, Physics coaching Hilsa, Class 8 9 10 coaching Hilsa, Nalanda coaching, Cosmic Class, Rakesh Sir">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -617,12 +617,15 @@
   .about-photo.reveal.in, .about-text.reveal.in{ transform:none; }
 
   /* staggered children */
-  .reveal .stagger-item{
-    opacity:0; transform:translateY(24px);
-    transition:opacity .7s var(--ease), transform .7s var(--ease), background .3s;
-    transition-delay:calc(var(--i, 0) * 100ms);
-  }
-  .reveal.in .stagger-item{ opacity:1; transform:none; }
+  /* ---- card entrance animations (staggered) ---- */
+  .reveal .stagger-item{ opacity:0; }
+  .reveal.in .stagger-item{ opacity:1; animation-duration:.95s; animation-timing-function:var(--ease); animation-fill-mode:backwards; animation-delay:calc(var(--i, 0) * 110ms); }
+  .reveal.in .si-up{ animation-name:siUp; }
+  .reveal.in .si-left{ animation-name:siLeft; }
+  .reveal.in .si-pop{ animation-name:siPop; }
+  @keyframes siUp{ from{ opacity:0; transform:perspective(900px) translateY(50px) rotateX(16deg) scale(.94); } }
+  @keyframes siLeft{ from{ opacity:0; transform:translateX(-70px); } }
+  @keyframes siPop{ from{ opacity:0; transform:scale(.65); } }
 
   /* card hover polish */
   .course-row:hover h3{ color:var(--star); }
@@ -672,17 +675,244 @@
   .faq-item[open] summary::after{ transform:rotate(45deg); }
   .faq-item p{ padding:0 24px 22px; color:var(--ink-dim); font-size:.95rem; }
 
+
+  /* ================= SCROLL DELIGHT: cards, spotlight, marquee ================= */
+  /* why cards: separate glass cards with 3D tilt */
+  .why-grid{ gap:18px; background:transparent; border-radius:0; overflow:visible; perspective:1200px; }
+  .why-card{
+    background:var(--nebula); border:1px solid var(--line); border-radius:12px;
+    transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    transition:background .4s, transform .25s ease-out, box-shadow .4s, border-color .4s;
+    will-change:transform;
+  }
+  .why-card:hover{ background:var(--panel); border-color:rgba(143,227,210,.5); box-shadow:0 26px 44px -26px rgba(0,0,0,.75); }
+
+  /* cursor spotlight on cards */
+  .spot{ position:relative; }
+  .spot::before{
+    content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; z-index:0;
+    background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%), rgba(143,227,210,.14), transparent 45%);
+    opacity:0; transition:opacity .35s;
+  }
+  .spot:hover::before{ opacity:1; }
+
+  /* course rows: accent bar + slide */
+  .course-row{ position:relative; transition:background .3s, transform .35s var(--ease); }
+  .course-row::after{
+    content:""; position:absolute; left:0; top:18%; bottom:18%; width:3px; border-radius:3px;
+    background:linear-gradient(var(--star),var(--comet)); transform:scaleY(0); transition:transform .4s var(--ease);
+  }
+  .course-row:hover{ transform:translateX(8px); }
+  .course-row:hover::after{ transform:scaleY(1); }
+
+  /* contact icon bounce, faculty tags, stats, faq */
+  @keyframes iconBounce{ 0%,100%{ transform:translateY(0); } 40%{ transform:translateY(-9px); } 70%{ transform:translateY(2px); } }
+  .contact-action:hover .ic{ animation:iconBounce .6s var(--ease); }
+  .faculty-tags span{ transition:transform .3s var(--ease), border-color .3s, color .3s; }
+  .faculty-tags span:hover{ transform:translateY(-4px); border-color:var(--star); color:var(--star); }
+  .stat{ transition:transform .35s var(--ease); }
+  .stat:hover{ transform:translateY(-6px) scale(1.04); }
+  .faq-item[open] p{ animation:fadeUp .5s var(--ease); }
+
+  /* magnetic buttons */
+  .magnetic{ transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease), color .35s var(--ease), translate .25s ease-out; }
+
+  /* parallax images */
+  .about-photo img, .faculty-photo img{ scale:1.14; }
+
+  /* scroll cue in hero */
+  .scroll-cue{
+    position:absolute; left:50%; bottom:26px; z-index:3; width:26px; height:42px; margin-left:-13px;
+    border:2px solid rgba(237,235,247,.4); border-radius:16px; transition:opacity .3s, border-color .3s;
+  }
+  .scroll-cue:hover{ border-color:var(--star); }
+  .scroll-cue span{
+    position:absolute; left:50%; top:8px; width:4px; height:8px; margin-left:-2px; border-radius:3px;
+    background:var(--star); animation:wheel 1.8s ease-in-out infinite;
+  }
+  @keyframes wheel{ 0%{ opacity:0; transform:translateY(0); } 30%{ opacity:1; } 100%{ opacity:0; transform:translateY(16px); } }
+  @media (max-width:900px){ .scroll-cue{ display:none; } }
+
+  /* marquee band */
+  .marquee{ overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--void); padding:16px 0; position:relative; z-index:3; }
+  .marquee-track{ display:flex; width:max-content; animation:marquee 38s linear infinite; }
+  .marquee:hover .marquee-track{ animation-play-state:paused; }
+  .marquee-track span{ font-family:'Fraunces',serif; font-style:italic; font-size:1.15rem; color:var(--ink-dim); padding:0 20px; white-space:nowrap; }
+  .marquee-track b{ color:var(--star); font-style:normal; font-weight:400; padding-left:20px; }
+  @keyframes marquee{ to{ transform:translateX(-50%); } }
+
+
+  /* ================= EXCITING HOME + SCROLL-LINKED CARDS ================= */
+  .hero .wrap > div:first-child > *:nth-child(7){ animation-delay:1s; }
+  .typed-line{ color:var(--ink-dim); font-size:1.02rem; margin:-14px 0 30px; min-height:1.6em; }
+  .typed-line b{ color:var(--comet); font-weight:600; }
+  .caret{ display:inline-block; width:2px; height:1.05em; margin-left:3px; vertical-align:-3px; background:var(--star); animation:blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .hero::after{
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(520px circle at var(--gx,72%) var(--gy,30%), rgba(246,196,83,.11), transparent 60%);
+  }
+  .scrub-item{ will-change:transform, opacity; }
+
+
+  /* ================= UNIVERSE LOOK (Physics + Chemistry) ================= */
+  .hero{
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 55% 45% at 82% 15%, rgba(183,169,255,.22), transparent 60%),
+      radial-gradient(ellipse 45% 40% at 8% 92%, rgba(143,227,210,.16), transparent 60%),
+      radial-gradient(ellipse 40% 35% at 55% 55%, rgba(226,121,92,.07), transparent 70%),
+      var(--void);
+  }
+  .galaxy{
+    position:absolute; left:-200px; bottom:-260px; width:680px; height:680px; border-radius:50%; z-index:0; pointer-events:none;
+    background:conic-gradient(from 0deg, transparent, rgba(183,169,255,.26), transparent 30%, rgba(143,227,210,.2) 50%, transparent 66%, rgba(246,196,83,.18) 86%, transparent);
+    filter:blur(30px); opacity:.85; animation:spin 110s linear infinite;
+  }
+  .fx-layer{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+  .fx{ position:absolute; transition:translate .5s ease-out; }
+  .fx i{
+    display:block; font-family:'Fraunces',serif; font-style:italic; font-size:1.2rem; white-space:nowrap;
+    opacity:.42; text-shadow:0 0 16px currentColor;
+    animation:fxFloat var(--dur,9s) ease-in-out infinite alternate; animation-delay:var(--dl,0s);
+  }
+  .fx.c1 i{ color:var(--comet); } .fx.c2 i{ color:var(--star); } .fx.c3 i{ color:var(--lavender); } .fx.c4 i{ color:var(--mars); font-size:1.9rem; }
+  @keyframes fxFloat{ from{ transform:translateY(0) rotate(-3deg); } to{ transform:translateY(-18px) rotate(4deg); } }
+  .el{
+    display:block; position:relative; width:62px; height:72px; text-align:center;
+    border:1px solid rgba(143,227,210,.55); border-radius:8px; background:rgba(20,26,61,.55);
+    box-shadow:0 0 22px -6px rgba(143,227,210,.5); opacity:.8;
+    animation:fxFloat 9s ease-in-out infinite alternate; animation-delay:var(--dl,0s);
+  }
+  .el small{ position:absolute; top:5px; left:7px; font-size:.62rem; color:var(--ink-dim); }
+  .el b{ display:block; margin-top:16px; font-family:'Fraunces',serif; font-size:1.7rem; line-height:1; color:var(--comet); }
+  .el em{ display:block; margin-top:3px; font-style:normal; font-size:.55rem; color:var(--ink-dim); letter-spacing:.04em; }
+  /* rings were covering the planets and blocking hover/click -> only planets are interactive */
+  .orbit-ring{ pointer-events:none; }
+  .orbit-planet{ pointer-events:auto; }
+  .orbit-stage{ translate:var(--stx,0px) calc(var(--sty,0px) + var(--sry,0px)); transition:translate .5s ease-out; }
+  .hero .wrap > div:first-child{ translate:var(--tx,0px) var(--ty,0px); transition:translate .5s ease-out; }
+
+  /* phone: sab kuch dikhe (formulas + element tiles), chhote size mein */
+  @media (max-width:900px){
+    .fx i{ font-size:.8rem; opacity:.34; }
+    .fx.c4 i{ font-size:1.3rem; }
+    .el{ width:44px; height:52px; border-radius:6px; }
+    .el small{ top:3px; left:5px; font-size:.5rem; }
+    .el b{ margin-top:11px; font-size:1.2rem; }
+    .el em{ font-size:.42rem; margin-top:2px; }
+    .fx-layer .fx:nth-child(1){ left:5% !important;  top:57% !important; }
+    .fx-layer .fx:nth-child(2){ left:70% !important; top:56% !important; }
+    .fx-layer .fx:nth-child(3){ left:82% !important; top:67% !important; }
+    .fx-layer .fx:nth-child(4){ left:4% !important;  top:66% !important; }
+    .fx-layer .fx:nth-child(5){ left:56% !important; top:96% !important; }
+    .fx-layer .fx:nth-child(6){ left:84% !important; top:79% !important; }
+    .fx-layer .fx:nth-child(7){ left:3% !important;  top:86% !important; }
+    .fx-layer .fx:nth-child(8){ left:46% !important; top:61% !important; }
+    .fx-layer .fx:nth-child(9){ left:4% !important;  top:94% !important; }
+    .fx-layer .fx:nth-child(10){ left:68% !important; top:89% !important; }
+    .fx-layer .fx:nth-child(11){ left:3% !important;  top:74% !important; }
+    .fx-layer .fx:nth-child(12){ left:86% !important; top:74% !important; }
+    .fx-layer .fx:nth-child(13){ left:84% !important; top:90% !important; }
+    .orbit-stage{ margin-bottom:34px; }
+    .hero{ padding-bottom:80px; }
+    .hero-trust{ gap:20px; }
+  }
+
+  /* atom around the Math sun */
+  .atom{ position:absolute; top:50%; left:50%; width:220px; height:220px; margin:-110px 0 0 -110px; z-index:2; pointer-events:none; animation:spin 46s linear infinite; }
+  @media (max-width:900px){ .atom{ width:156px; height:156px; margin:-78px 0 0 -78px; } }
+  /* electrons around Chem planet, moon around Phy planet, Saturn-style ring */
+  .electron, .moon{ position:absolute; top:50%; left:50%; border-radius:50%; pointer-events:none; }
+  .electron{ width:6px; height:6px; margin:-3px; background:var(--comet); box-shadow:0 0 10px var(--comet); animation:orbitDot 2.4s linear infinite; --r:36px; }
+  .electron.e2{ background:var(--star); box-shadow:0 0 10px var(--star); animation-duration:3.6s; animation-direction:reverse; --r:30px; }
+  .moon{ width:9px; height:9px; margin:-4.5px; background:radial-gradient(circle at 35% 30%, #fff, #b9b6d6); box-shadow:0 0 10px rgba(255,255,255,.6); animation:orbitDot 4.2s linear infinite; --r:42px; }
+  @keyframes orbitDot{ from{ transform:rotate(0deg) translateX(var(--r)); } to{ transform:rotate(360deg) translateX(var(--r)); } }
+  .orbit-ring.phy .planet-face::before{
+    content:""; position:absolute; left:-16px; right:-16px; top:50%; height:18px; margin-top:-9px;
+    border:2px solid rgba(255,214,170,.65); border-radius:50%; transform:rotate(-22deg); pointer-events:none;
+  }
+  @media (max-width:900px){ .electron{ --r:28px; } .electron.e2{ --r:23px; } .moon{ --r:33px; } }
+
+
+  /* ================= UNIVERSE EVERYWHERE ================= */
+  #starfield{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .nebula-bg{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .nebula-bg i{ position:absolute; border-radius:50%; filter:blur(80px); }
+  .nebula-bg .n1{ width:560px; height:560px; right:-120px; top:12%; background:rgba(183,169,255,.20); animation:drift 18s ease-in-out infinite alternate; }
+  .nebula-bg .n2{ width:520px; height:520px; left:-140px; bottom:6%; background:rgba(143,227,210,.15); animation:drift 22s ease-in-out infinite alternate-reverse; }
+  section, footer, .marquee{ position:relative; z-index:1; }
+  .hero{
+    background:
+      radial-gradient(ellipse 55% 45% at 82% 15%, rgba(183,169,255,.18), transparent 60%),
+      radial-gradient(ellipse 45% 40% at 8% 92%, rgba(143,227,210,.12), transparent 60%),
+      radial-gradient(ellipse 40% 35% at 55% 55%, rgba(226,121,92,.06), transparent 70%),
+      transparent;
+  }
+  .about, .courses, .results, .contact{ background:rgba(20,26,61,.62); }
+  .marquee{ background:rgba(10,14,35,.72); }
+  footer{ background:rgba(10,14,35,.6); }
+  /* floating science symbols that drift as you scroll */
+  .gfx{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; opacity:0; }
+  .gfx span{ position:absolute; top:0; font-family:'Fraunces',serif; font-style:italic; font-size:1.1rem; opacity:.5; text-shadow:0 0 14px currentColor; white-space:nowrap; will-change:transform; }
+  .gfx .c1{ color:var(--comet); } .gfx .c2{ color:var(--star); } .gfx .c3{ color:var(--lavender); } .gfx .c4{ color:var(--mars); font-size:1.8rem; }
+  @media (max-width:600px){ .gfx span:nth-child(n+5){ display:none; } }
+  /* rocket follows scroll progress */
+  .rocket{
+    position:fixed; right:8px; top:0; z-index:95; font-size:1.5rem; line-height:1; pointer-events:none;
+    opacity:0; rotate:135deg; transition:opacity .4s, rotate .5s var(--ease);
+    filter:drop-shadow(0 0 8px rgba(246,196,83,.65));
+  }
+  .rocket.show{ opacity:.9; }
+  @media (prefers-reduced-motion: reduce){ .rocket, .gfx{ display:none; } }
+  /* phone: hero text hamesha saaf dikhe, orbit har device par dikhta hai */
+  @media (max-width:900px){
+    .hero{ min-height:auto; padding-bottom:90px; }
+  }
+
+
+  /* ================= SPEED FIX + FAST ANIMATIONS ================= */
+  header{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .nebula-bg i{ filter:none; }
+  .nebula-bg .n1{ background:radial-gradient(circle, rgba(183,169,255,.26), transparent 68%); }
+  .nebula-bg .n2{ background:radial-gradient(circle, rgba(143,227,210,.2), transparent 68%); }
+  .galaxy{ filter:none; -webkit-mask-image:radial-gradient(circle, #000 22%, transparent 68%); mask-image:radial-gradient(circle, #000 22%, transparent 68%); }
+  .hero::before{ filter:none; }
+  /* sun: box-shadow animation ki jagah sonar ripple rings (sirf transform/opacity = fast) */
+  .orbit-sun{ animation:none; box-shadow:0 0 60px rgba(246,196,83,.6), inset 0 0 0 2px rgba(237,235,247,.25); }
+  .orbit-sun::before, .orbit-sun::after{
+    content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+    border:2px solid rgba(246,196,83,.55); animation:ripple 3s ease-out infinite;
+  }
+  .orbit-sun::after{ animation-delay:1.5s; }
+  @keyframes ripple{ from{ transform:scale(1); opacity:.75; } to{ transform:scale(2.2); opacity:0; } }
+  /* whatsapp button: same ripple idea */
+  .wa-float{ animation:none; box-shadow:0 10px 26px -6px rgba(37,211,102,.6); }
+  .wa-float::after{
+    content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+    border:2px solid rgba(37,211,102,.7); animation:ripple 2.4s ease-out infinite;
+  }
+  /* section headings: words niche se uthkar aate hain */
+  .sec-head h2 .w{ display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.14em; margin-bottom:-.14em; }
+  .sec-head h2 .w > span{ display:inline-block; transform:translateY(115%); transition:transform .75s var(--ease); transition-delay:calc(var(--i, 0) * 70ms); }
+  .sec-head.in h2 .w > span{ transform:none; }
+
   :focus-visible{ outline:2px solid var(--comet); outline-offset:3px; }
 </style>
 </head>
 <body>
 <div id="scrollProgress"></div>
+<div class="nebula-bg" aria-hidden="true"><i class="n1"></i><i class="n2"></i></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="gfx" id="gfx" aria-hidden="true"><span class="c3" style="left:8%" data-base="0.10" data-speed="0.1">E = mc²</span><span class="c1" style="left:78%" data-base="0.24" data-speed="0.16">H₂O</span><span class="c2" style="left:30%" data-base="0.37" data-speed="0.07">F = ma</span><span class="c4" style="left:90%" data-base="0.51" data-speed="0.13">π</span><span class="c1" style="left:55%" data-base="0.65" data-speed="0.19">NaCl</span><span class="c2" style="left:12%" data-base="0.79" data-speed="0.12">v = u + at</span><span class="c1" style="left:68%" data-base="0.92" data-speed="0.09">CO₂</span><span class="c3" style="left:42%" data-base="0.06" data-speed="0.15">Δ</span></div>
+<div class="rocket" id="rocket" aria-hidden="true">🚀</div>
 
 <header id="siteHeader">
   <a href="#top" class="logo"><img src="logo.png" alt="Cosmic Class logo" class="logo-img"> Cosmic Class</a>
   <button class="nav-toggle" id="navToggle" aria-label="Menu kholen" aria-expanded="false">☰</button>
   <nav>
     <ul id="navList">
+      <li><a href="#top">Home</a></li>
       <li><a href="#about">Institute</a></li>
       <li><a href="#faculty">Rakesh Sir</a></li>
       <li><a href="#courses">Courses</a></li>
@@ -695,12 +925,29 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <canvas id="starfield"></canvas>
+  <div class="galaxy" aria-hidden="true"></div>
+  <div class="fx-layer" aria-hidden="true">
+    <span class="fx c3 keep" style="left:47%;top:12%" data-depth="1.2"><i style="--dur:9s;--dl:-0.0s">E = mc²</i></span>
+    <span class="fx c2 keep" style="left:88%;top:13%" data-depth="0.9"><i style="--dur:11s;--dl:-1.7s">F = ma</i></span>
+    <span class="fx c1 keep" style="left:93%;top:47%" data-depth="1.5"><i style="--dur:8s;--dl:-3.4s">H₂O</i></span>
+    <span class="fx c1" style="left:54%;top:89%" data-depth="1.1"><i style="--dur:10s;--dl:-5.1s">NaCl</i></span>
+    <span class="fx c2" style="left:77%;top:91%" data-depth="0.8"><i style="--dur:12s;--dl:-6.8s">v = u + at</i></span>
+    <span class="fx c1" style="left:63%;top:6%" data-depth="1.3"><i style="--dur:9.5s;--dl:-1.5s">CO₂</i></span>
+    <span class="fx c3" style="left:3%;top:11%" data-depth="0.7"><i style="--dur:13s;--dl:-3.2s">a² + b² = c²</i></span>
+    <span class="fx c4" style="left:45%;top:61%" data-depth="1.4"><i style="--dur:7.5s;--dl:-4.9s">π</i></span>
+    <span class="fx c3" style="left:69%;top:73%" data-depth="1.0"><i style="--dur:11.5s;--dl:-6.6s">6.022 × 10²³</i></span>
+    <span class="fx c2" style="left:14%;top:90%" data-depth="0.6"><i style="--dur:10.5s;--dl:-1.3s">λ = h/p</i></span>
+    <span class="fx tile" style="left:60%;top:19%" data-depth="1.7"><span class="el" style="--dl:-0.0s"><small>1</small><b>H</b><em>Hydrogen</em></span></span>
+    <span class="fx tile" style="left:57%;top:70%" data-depth="1.7"><span class="el" style="--dl:-2.3s"><small>8</small><b>O</b><em>Oxygen</em></span></span>
+    <span class="fx tile" style="left:91%;top:68%" data-depth="1.7"><span class="el" style="--dl:-4.6s"><small>6</small><b>C</b><em>Carbon</em></span></span>
+  </div>
+
   <div class="wrap">
     <div>
       <span class="eyebrow">Hilsa ki CBSE Coaching • Class 8, 9 &amp; 10th • Maths, Physics, Chemistry</span>
       <h1>Concepts clear ho jaayein,<br>toh <em>result khud</em> bolta hai.</h1>
       <p class="lede">Cosmic Class mein Rakesh Sir ke saath Physics, Chemistry aur Maths ko itni gehrai se padhaya jaata hai ki exam ka darr, samajh mein badal jaata hai.</p>
+      <p class="typed-line">Hum padhate hain: <b id="typed">Class 8 ki Maths</b><span class="caret"></span></p>
       <div class="hero-ctas">
         <a href="https://wa.me/qr/F6NSA74XVMHGJ1" target="_blank" rel="noopener" class="btn btn-primary">💬 WhatsApp Par Baat Karein</a>
         <a href="tel:+918757932816" class="btn btn-ghost">📞 Call Karein</a>
@@ -713,16 +960,28 @@
       </div>
     </div>
     <div class="orbit-stage">
+      <svg class="atom" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g fill="none" stroke="#8FE3D2" stroke-opacity=".38" stroke-width="1">
+          <ellipse rx="92" ry="30"/><ellipse rx="92" ry="30" transform="rotate(60)"/><ellipse rx="92" ry="30" transform="rotate(120)"/>
+        </g>
+        <g fill="#8FE3D2">
+          <circle r="3.6"><animateMotion dur="3.4s" repeatCount="indefinite" path="M-92,0 a92,30 0 1,0 184,0 a92,30 0 1,0 -184,0"/></circle>
+          <g transform="rotate(60)"><circle r="3.6" fill="#F6C453"><animateMotion dur="4.6s" repeatCount="indefinite" path="M-92,0 a92,30 0 1,0 184,0 a92,30 0 1,0 -184,0"/></circle></g>
+          <g transform="rotate(120)"><circle r="3.6" fill="#B7A9FF"><animateMotion dur="5.8s" repeatCount="indefinite" path="M-92,0 a92,30 0 1,0 184,0 a92,30 0 1,0 -184,0"/></circle></g>
+        </g>
+      </svg>
       <div class="orbit-ring chem">
-        <div class="orbit-planet"><span class="planet-face">Chem</span></div>
+        <div class="orbit-planet"><span class="planet-face">Chem</span><i class="electron"></i><i class="electron e2"></i></div>
       </div>
       <div class="orbit-ring phy">
-        <div class="orbit-planet"><span class="planet-face">Phy</span></div>
+        <div class="orbit-planet"><span class="planet-face">Phy</span><i class="moon"></i></div>
       </div>
       <div class="orbit-sun">Math</div>
     </div>
   </div>
+  <a href="#about" class="scroll-cue" aria-label="Neeche scroll karein"><span></span></a>
 </section>
+
 
 <!-- ABOUT -->
 <section class="about" id="about">
@@ -753,7 +1012,7 @@
       <h2>Rakesh Sir se miliye</h2>
       <p>Jo Physics ko story ki tarah samjhate hain, aur har student ka naam yaad rakhte hain.</p>
     </div>
-    <div class="faculty-card reveal">
+    <div class="faculty-card">
       <div class="faculty-photo">
         <img loading="lazy" src="rakesh-sir.png" alt="Rakesh Sir, Founder aur Maths-Physics faculty, Cosmic Class Hilsa">
       </div>
@@ -779,7 +1038,7 @@
       <h2>Apni class ke hisaab se course chunen</h2>
       <p>Har course structured hai — chapter-wise notes, weekly tests aur doubt-clearing sessions ke saath.</p>
     </div>
-    <div class="course-list reveal">
+    <div class="course-list">
       <div class="course-row">
         <span class="course-num">01</span>
         <h3>Foundation Batch<span>Class 8th</span></h3>
@@ -809,7 +1068,7 @@
       <span class="eyebrow">Cosmic Class kyun</span>
       <h2>Padhai jo sirf marks ke liye nahi, samajh ke liye ho</h2>
     </div>
-    <div class="why-grid reveal">
+    <div class="why-grid">
       <div class="why-card"><div class="ic">✦</div><h4>Batch size</h4><p>50+ students tak ki batch size, taaki har bachche par personal dhyaan mile.</p></div>
       <div class="why-card"><div class="ic">✦</div><h4>Roz doubt session</h4><p>Class ke baad har roz shaam ko ek ghanta doubt clearing ke liye rakha jaata hai.</p></div>
       <div class="why-card"><div class="ic">✦</div><h4>Test series</h4><p>Har month test, aur uska detailed rank + weak-area analysis milta hai.</p></div>
@@ -825,7 +1084,7 @@
       <span class="eyebrow">Aksar puche jaane wale sawal</span>
       <h2>Hilsa mein Cosmic Class ke baare mein</h2>
     </div>
-    <div class="faq-list reveal">
+    <div class="faq-list">
       <details class="faq-item">
         <summary>Hilsa mein Class 8, 9 aur 10th (CBSE) ki best coaching kaun si hai?</summary>
         <p>Cosmic Class, Hilsa (Nalanda) mein Rakesh Sir Class 8, 9 aur 10th ke bachchon ko Maths, Physics aur Chemistry padhate hain. NCERT-based padhai, chhote batch, roz doubt session aur monthly test ke saath.</p>
@@ -940,6 +1199,10 @@
 <a href="https://wa.me/qr/F6NSA74XVMHGJ1" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp par baat karein">💬</a>
 
 <script>
+  // ---- Page hamesha Home (top) se khule ----
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) window.scrollTo(0, 0);
+
   // ---- Nav scroll + mobile toggle ----
   const header = document.getElementById('siteHeader');
   window.addEventListener('scroll', () => {
@@ -1037,45 +1300,255 @@
   window.addEventListener('scroll', onScrollUI, { passive: true });
   onScrollUI();
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  ['.course-list > .course-row', '.why-grid > .why-card', '.about-stats > .stat'].forEach(sel => {
-    document.querySelectorAll(sel).forEach((el, i) => {
-      el.classList.add('stagger-item');
-      el.style.setProperty('--i', i);
+  // ---- Card spotlight + tilt + magnetic buttons (mouse devices only) ----
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  if (canHover && !reduceMotion) {
+    document.querySelectorAll('.why-card, .course-row, .contact-action, .faq-item, .faculty-card').forEach(el => {
+      el.classList.add('spot');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        if (el.classList.contains('why-card')) {
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          el.style.setProperty('--ry', (px * 10) + 'deg');
+          el.style.setProperty('--rx', (-py * 10) + 'deg');
+        }
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      });
     });
-  });
+    document.querySelectorAll('.hero-ctas .btn, .wa-float').forEach(el => {
+      el.classList.add('magnetic');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.translate = ((e.clientX - r.left - r.width / 2) * 0.22) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.32) + 'px';
+      });
+      el.addEventListener('pointerleave', () => { el.style.translate = '0 0'; });
+    });
+  }
 
-  // ---- Starfield canvas ----
+  // ---- Scroll parallax (hero + photos) ----
+  if (!reduceMotion) {
+    const stage = document.querySelector('.orbit-stage');
+    const heroWrap = document.querySelector('.hero .wrap');
+    const cue = document.querySelector('.scroll-cue');
+    const fxLayer = document.querySelector('.fx-layer');
+    const galaxyEl = document.querySelector('.galaxy');
+    const photos = document.querySelectorAll('.about-photo img, .faculty-photo img');
+    let ticking = false;
+    function parallax() {
+      ticking = false;
+      const y = window.scrollY, vh = window.innerHeight;
+      if (y < vh * 1.2) {
+        if (stage) stage.style.setProperty('--sty', (y * 0.12) + 'px');
+        if (fxLayer) fxLayer.style.translate = '0 ' + (y * 0.22) + 'px';
+        if (galaxyEl) galaxyEl.style.translate = '0 ' + (y * -0.12) + 'px';
+        if (heroWrap) heroWrap.style.opacity = window.innerWidth > 900 ? Math.max(0, 1 - y / (vh * 0.95)) : 1;
+        if (cue) cue.style.opacity = Math.max(0, 1 - y / 160);
+      }
+      photos.forEach(img => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        img.style.translate = '0 ' + ((r.top + r.height / 2 - vh / 2) * -0.05) + 'px';
+      });
+    }
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+    parallax();
+  }
+
+
+  // ---- Scroll-linked cards: chhota se bada hokar side/neeche se aate hain ----
+  if (!reduceMotion) {
+    const scrubItems = [];
+    function addScrub(sel, fn) {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        el.classList.add('scrub-item');
+        scrubItems.push(Object.assign({ el: el, docTop: 0, minScale: 0.55 }, fn(i)));
+      });
+    }
+    addScrub('.why-grid > .why-card', i => ({ dir: ['left', 'up', 'up', 'right'][i % 4], dist: 160, idx: i % 4, rot: [-9, 0, 0, 9][i % 4] }));
+    addScrub('.course-list > .course-row', i => ({ dir: i % 2 ? 'right' : 'left', dist: 180, idx: 0, rot: 0 }));
+    addScrub('.about-stats > .stat', i => ({ dir: 'zoom', dist: 0, idx: i % 2, rot: 0, minScale: 0.4 }));
+    addScrub('.faq-list > .faq-item', i => ({ dir: i % 2 ? 'right' : 'left', dist: 90, idx: 0, rot: 0, minScale: 0.85 }));
+    addScrub('.faculty-card', () => ({ dir: 'zoom', dist: 0, idx: 0, rot: 0, minScale: 0.8 }));
+    addScrub('.contact-action', i => ({ dir: 'right', dist: 120, idx: i, rot: 0, minScale: 0.7 }));
+
+    function measureScrub() {
+      scrubItems.forEach(it => {
+        const st = it.el.style;
+        const keep = [st.translate, st.scale, st.rotate, st.opacity];
+        st.translate = 'none'; st.scale = 'none'; st.rotate = 'none'; st.opacity = '1';
+        it.docTop = it.el.getBoundingClientRect().top + window.scrollY;
+        st.translate = keep[0]; st.scale = keep[1]; st.rotate = keep[2]; st.opacity = keep[3];
+      });
+    }
+    let scrubTick = false;
+    function updateScrub() {
+      scrubTick = false;
+      const vh = window.innerHeight, y = window.scrollY;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+      scrubItems.forEach(it => {
+        const top = it.docTop - y;
+        const endTop = Math.max(vh * 0.6, it.docTop - maxScroll + 6);
+        const span = Math.max(vh - endTop, 60);
+        let p = (vh - top) / span - it.idx * 0.15;
+        p = Math.min(1, Math.max(0, p));
+        const e = 1 - Math.pow(1 - p, 3);
+        const k = 1 - e;
+        const st = it.el.style;
+        let x = 0, yy = 0;
+        if (it.dir === 'left') x = -k * it.dist;
+        else if (it.dir === 'right') x = k * it.dist;
+        else if (it.dir === 'up') yy = k * 90;
+        st.opacity = Math.min(1, p * 2.2);
+        st.translate = x + 'px ' + yy + 'px';
+        st.scale = it.minScale + (1 - it.minScale) * e;
+        st.rotate = (it.rot * k) + 'deg';
+      });
+    }
+    window.addEventListener('scroll', () => { if (!scrubTick) { scrubTick = true; requestAnimationFrame(updateScrub); } }, { passive: true });
+    window.addEventListener('resize', () => { measureScrub(); updateScrub(); });
+    window.addEventListener('load', () => { measureScrub(); updateScrub(); });
+    setTimeout(() => { measureScrub(); updateScrub(); }, 900);
+    measureScrub();
+    updateScrub();
+  }
+
+  // ---- Home: cursor glow, typing line, star burst ----
+  const heroEl = document.querySelector('.hero');
+  if (heroEl && canHover) {
+    heroEl.addEventListener('pointermove', e => {
+      const r = heroEl.getBoundingClientRect();
+      heroEl.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      heroEl.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    });
+  }
+  const typedEl = document.getElementById('typed');
+  if (typedEl && !reduceMotion) {
+    const phrases = ['Class 8 ki Maths', 'Class 9 ka Physics', 'Class 10 ka Chemistry', 'Board exam ki taiyari', 'Monthly test aur doubt session'];
+    let pi = 0, ci = 0, del = false;
+    function typeStep() {
+      const word = phrases[pi];
+      ci += del ? -1 : 1;
+      typedEl.textContent = word.slice(0, ci);
+      let wait = del ? 35 : 75;
+      if (!del && ci === word.length) { del = true; wait = 1500; }
+      else if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; wait = 350; }
+      setTimeout(typeStep, wait);
+    }
+    setTimeout(() => { ci = typedEl.textContent.length; del = true; typeStep(); }, 2200);
+  }
+  function starBurst(x, y) {
+    const colors = ['#F6C453', '#8FE3D2', '#B7A9FF', '#E2795C'];
+    for (let n = 0; n < 18; n++) {
+      const d = document.createElement('span');
+      d.textContent = '✦';
+      d.style.cssText = 'position:fixed;left:' + x + 'px;top:' + y + 'px;z-index:200;pointer-events:none;font-size:' + (10 + Math.random() * 16) + 'px;color:' + colors[n % 4];
+      document.body.appendChild(d);
+      const a = Math.random() * Math.PI * 2, dist = 70 + Math.random() * 110;
+      const anim = d.animate([
+        { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(calc(-50% + ' + Math.cos(a) * dist + 'px), calc(-50% + ' + Math.sin(a) * dist + 'px)) scale(.2) rotate(220deg)', opacity: 0 }
+      ], { duration: 800 + Math.random() * 500, easing: 'cubic-bezier(.2,.8,.3,1)' });
+      anim.onfinish = () => d.remove();
+    }
+  }
+  if (!reduceMotion) {
+    document.querySelectorAll('.orbit-sun, .planet-face').forEach(el => {
+      el.addEventListener('click', e => starBurst(e.clientX, e.clientY));
+    });
+  }
+
+
+  // ---- Universe: formulas/elements parallax with mouse ----
+  if (heroEl && canHover && !reduceMotion) {
+    const fxItems = heroEl.querySelectorAll('.fx');
+    heroEl.addEventListener('pointermove', e => {
+      const r = heroEl.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      fxItems.forEach(el => {
+        const d = parseFloat(el.dataset.depth || '1');
+        el.style.translate = (nx * d * -44) + 'px ' + (ny * d * -32) + 'px';
+      });
+      // text aur orbit bhi background ke saath hilte hain
+      heroEl.style.setProperty('--tx', (nx * -18) + 'px');
+      heroEl.style.setProperty('--ty', (ny * -12) + 'px');
+      const stageEl = heroEl.querySelector('.orbit-stage');
+      if (stageEl) {
+        stageEl.style.setProperty('--stx', (nx * -30) + 'px');
+        stageEl.style.setProperty('--sry', (ny * -22) + 'px');
+      }
+    });
+    heroEl.addEventListener('pointerleave', () => {
+      fxItems.forEach(el => { el.style.translate = '0 0'; });
+      heroEl.style.setProperty('--tx', '0px');
+      heroEl.style.setProperty('--ty', '0px');
+      const stageEl = heroEl.querySelector('.orbit-stage');
+      if (stageEl) { stageEl.style.setProperty('--stx', '0px'); stageEl.style.setProperty('--sry', '0px'); }
+    });
+  }
+
+  // ---- Headings: word-by-word reveal ----
+  if (!reduceMotion) {
+    document.querySelectorAll('.sec-head h2').forEach(h => {
+      const text = h.textContent.trim();
+      h.setAttribute('aria-label', text);
+      h.textContent = '';
+      text.split(/\s+/).forEach((word, i) => {
+        const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+        const inner = document.createElement('span'); inner.style.setProperty('--i', i); inner.textContent = word;
+        w.appendChild(inner); h.appendChild(w); h.appendChild(document.createTextNode(' '));
+      });
+    });
+  }
+
+  // ---- Universe starfield: poori site par, scroll ke saath warp ----
   const canvas = document.getElementById('starfield');
   const ctx = canvas.getContext('2d');
-  let stars = [];
-  let shoot = null;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let stars = [], shoot = null;
+  let px = 0, py = 0, tpx = 0, tpy = 0;
+  let W = 0, H = 0;
+  const palette = ['255,255,255', '255,255,255', '183,169,255', '143,227,210', '246,196,83'];
   function initStars() {
-    const hero = canvas.closest('.hero');
-    canvas.width = hero.offsetWidth;
-    canvas.height = hero.offsetHeight;
-    const count = Math.floor((canvas.width * canvas.height) / 9000);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(120, Math.floor((W * H) / 11000));
     stars = Array.from({ length: count }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
+      x: Math.random() * W,
+      y: Math.random() * H,
       r: Math.random() * 1.3 + 0.3,
       a: Math.random(),
-      speed: Math.random() * 0.015 + 0.003
+      speed: Math.random() * 0.015 + 0.003,
+      z: Math.random(),
+      c: palette[Math.floor(Math.random() * palette.length)]
     }));
   }
   function drawStars() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, W, H);
+    const y = window.scrollY;
+    px += (tpx - px) * 0.06; py += (tpy - py) * 0.06;
     stars.forEach(s => {
       s.a += s.speed;
-      const twinkle = 0.4 + Math.abs(Math.sin(s.a)) * 0.6;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(246,196,83,${twinkle * 0.9})`;
-      ctx.fill();
+      const tw = 0.4 + Math.abs(Math.sin(s.a)) * 0.6;
+      let sy = (s.y - y * (0.05 + s.z * 0.3) + py * s.z * 20) % H;
+      if (sy < 0) sy += H;
+      const sx = s.x + px * s.z * 30;
+      const rad = s.r * (0.6 + s.z * 0.9);
+      ctx.fillStyle = 'rgba(' + s.c + ',' + (tw * 0.9) + ')';
+      ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill();
     });
     // occasional shooting star
     if (!reduceMotion) {
       if (!shoot && Math.random() < 0.004) {
-        shoot = { x: canvas.width * (0.3 + Math.random() * 0.7), y: Math.random() * canvas.height * 0.35, life: 1 };
+        shoot = { x: W * (0.3 + Math.random() * 0.7), y: Math.random() * H * 0.4, life: 1 };
       }
       if (shoot) {
         const g = ctx.createLinearGradient(shoot.x, shoot.y, shoot.x + 90, shoot.y - 45);
@@ -1086,12 +1559,50 @@
         shoot.x -= 9; shoot.y += 4.5; shoot.life -= 0.022;
         if (shoot.life <= 0) shoot = null;
       }
+      requestAnimationFrame(drawStars);
     }
-    if (!reduceMotion) requestAnimationFrame(drawStars);
   }
   initStars();
   drawStars();
   window.addEventListener('resize', initStars);
+  if (!reduceMotion) {
+    window.addEventListener('pointermove', e => {
+      tpx = -(e.clientX / W - 0.5);
+      tpy = -(e.clientY / H - 0.5);
+    });
+  }
+
+  // ---- Floating science symbols + rocket (scroll ke saath) ----
+  if (!reduceMotion) {
+    const gfx = document.getElementById('gfx');
+    const gItems = gfx ? [...gfx.querySelectorAll('span')] : [];
+    const rocket = document.getElementById('rocket');
+    let lastScroll = window.scrollY, gTick = false;
+    function updateGlobalFx() {
+      gTick = false;
+      const vh = window.innerHeight, y = window.scrollY;
+      const max = Math.max(1, document.documentElement.scrollHeight - vh);
+      const span = vh + 160;
+      if (gfx) {
+        gfx.style.opacity = Math.min(1, Math.max(0, (y - vh * 0.4) / (vh * 0.5)));
+        gItems.forEach(el => {
+          const base = parseFloat(el.dataset.base), sp = parseFloat(el.dataset.speed);
+          const ty = ((((base * span - y * sp) % span) + span) % span) - 80;
+          el.style.transform = 'translateY(' + ty + 'px)';
+        });
+      }
+      if (rocket) {
+        const prog = Math.min(1, Math.max(0, y / max));
+        rocket.style.transform = 'translateY(' + (76 + prog * Math.max(0, vh - 270)) + 'px)';
+        rocket.classList.toggle('show', y > 120);
+        if (y !== lastScroll) rocket.style.rotate = y > lastScroll ? '135deg' : '-45deg';
+        lastScroll = y;
+      }
+    }
+    window.addEventListener('scroll', () => { if (!gTick) { gTick = true; requestAnimationFrame(updateGlobalFx); } }, { passive: true });
+    window.addEventListener('resize', updateGlobalFx);
+    updateGlobalFx();
+  }
 </script>
 </body>
 </html>
